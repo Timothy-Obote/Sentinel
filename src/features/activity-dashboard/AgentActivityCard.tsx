@@ -11,7 +11,7 @@ const actionLabels: Record<ActivityStatus, string> = {
   pending: 'Start task',
   running: 'Complete task',
   completed: 'Completed',
-  failed: 'Retry task',
+  failed: 'Failed',
 }
 
 function AgentActivityCard({
@@ -19,7 +19,6 @@ function AgentActivityCard({
   onAdvance,
   onFail,
 }: AgentActivityCardProps) {
-  const isCompleted = activity.status === 'completed'
   const isTerminal = activity.status === 'completed' || activity.status === 'failed'
 
   return (
@@ -52,6 +51,11 @@ function AgentActivityCard({
           </button>
         )}
       </div>
+      {activity.status === 'failed' && (
+        <p className="activity-card__error" role="alert">
+          This task failed. Review the activity before continuing.
+        </p>
+      )}
     </article>
   )
 }

@@ -23,7 +23,7 @@ const initialActivities: AgentActivity[] = [
   },
 ]
 
-const statuses: ActivityStatus[] = ['pending', 'running', 'completed']
+const statuses: ActivityStatus[] = ['pending', 'running', 'completed' , 'failed']
 
 function nextStatus(status: ActivityStatus): ActivityStatus {
   if (status === 'pending') {
@@ -97,14 +97,17 @@ function AgentActivityDashboard() {
           <span>{activities.length} tasks</span>
         </div>
         <div className="activity-list">
-          {activities.map((activity) => (
-            <AgentActivityCard
-              key={activity.id}
-              activity={activity}
-              onAdvance={advanceActivity}
-              onFail={failActivity}
-            />
-          ))}
+          {activities.map((activity) => {
+
+            return (
+              <AgentActivityCard
+                key={activity.id}
+                activity={activity}
+                onAdvance={advanceActivity}
+                onFail={failActivity}
+              />
+            )
+          })}
         </div>
       </section>
 

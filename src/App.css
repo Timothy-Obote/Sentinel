@@ -153,6 +153,11 @@
   line-height: 1.5;
 }
 
+.activity-card p.activity-card__error {
+  color: #b42318;
+  font-weight: 600;
+}
+
 .status-badge {
   display: inline-flex;
   align-items: center;
