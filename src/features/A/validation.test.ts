@@ -23,6 +23,11 @@ describe('isAssessment', () => {
     expect(isAssessment({ id: 'assessment-001' })).toBe(false);
   });
 
+  it ('rejects a missing id', () => {
+    expect(isAssessment({ title: 'Sentinel sample assessment' })).toBe(false);
+  });
+  
+
   it('rejects non-string fields', () => {
     expect(isAssessment({ id: 123, title: 'Sample' })).toBe(false);
   });
