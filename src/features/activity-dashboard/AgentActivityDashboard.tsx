@@ -50,6 +50,16 @@ function AgentActivityDashboard() {
     )
   }
 
+  function failActivity(activityId: string) {
+    setActivities((currentActivities) =>
+      currentActivities.map((activity) =>
+        activity.id === activityId
+          ? { ...activity, status: 'failed' }
+          : activity,
+      ),
+    )
+  }
+
   return (
     <main className="dashboard">
       <header className="dashboard__header">
@@ -92,6 +102,7 @@ function AgentActivityDashboard() {
               key={activity.id}
               activity={activity}
               onAdvance={advanceActivity}
+              onFail={failActivity}
             />
           ))}
         </div>

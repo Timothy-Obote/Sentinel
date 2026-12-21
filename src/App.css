@@ -80,6 +80,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+.status-badge--failed {
+  background: #fee4e2;
+  color: #b42318;
+}
+
 .activity-list__heading {
   display: flex;
   align-items: flex-end;
@@ -212,6 +217,12 @@
   background: #f7f8fa;
   color: #8a94a7;
   cursor: default;
+}
+
+.activity-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .dashboard__footnote {

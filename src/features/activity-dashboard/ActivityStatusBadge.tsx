@@ -8,6 +8,7 @@ const statusLabels: Record<ActivityStatus, string> = {
   pending: 'Pending',
   running: 'Running',
   completed: 'Completed',
+  failed: 'Failed',
 }
 
 function ActivityStatusBadge({ status }: ActivityStatusBadgeProps) {

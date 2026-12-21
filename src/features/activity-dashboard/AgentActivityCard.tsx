@@ -4,19 +4,23 @@ import type { AgentActivity, ActivityStatus } from './types'
 interface AgentActivityCardProps {
   activity: AgentActivity
   onAdvance: (activityId: string) => void
+  onFail: (activityId: string) => void
 }
 
 const actionLabels: Record<ActivityStatus, string> = {
   pending: 'Start task',
   running: 'Complete task',
   completed: 'Completed',
+  failed: 'Retry task',
 }
 
 function AgentActivityCard({
   activity,
   onAdvance,
+  onFail,
 }: AgentActivityCardProps) {
   const isCompleted = activity.status === 'completed'
+  const isTerminal = activity.status === 'completed' || activity.status === 'failed'
 
   return (
     <article className="activity-card">
@@ -27,15 +31,27 @@ function AgentActivityCard({
         </div>
         <p>{activity.description}</p>
       </div>
-      <button
-        className="activity-card__action"
-        type="button"
-        disabled={isCompleted}
-        onClick={() => onAdvance(activity.id)}
-        aria-label={`${actionLabels[activity.status]} for ${activity.agentName}`}
-      >
-        {actionLabels[activity.status]}
-      </button>
+      <div className="activity-card__actions">
+        <button
+          className="activity-card__action"
+          type="button"
+          disabled={isTerminal}
+          onClick={() => onAdvance(activity.id)}
+          aria-label={`${actionLabels[activity.status]} for ${activity.agentName}`}
+        >
+          {actionLabels[activity.status]}
+        </button>
+
+        {activity.status === 'running' && (
+          <button
+            className="activity-card__action"
+            type="button"
+            onClick={() => onFail(activity.id)}
+          >
+            Mark as failed
+          </button>
+        )}
+      </div>
     </article>
   )
 }

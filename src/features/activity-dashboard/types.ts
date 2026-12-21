@@ -1,4 +1,4 @@
-export type ActivityStatus = 'pending' | 'running' | 'completed'
+export type ActivityStatus = 'pending' | 'running' | 'completed' | 'failed'
 
 export interface AgentActivity {
   id: string
