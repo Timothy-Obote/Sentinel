@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="330" viewBox="0 0 1040 330" role="img" aria-labelledby="title description">
+  <title id="title">Sentinel Verify local interoperability test</title>
+  <desc id="description">After a checkbox and button approval, Sentinel fetches the Verify public manifest and the network JSON served from the same Verify origin. Credentials and assessment text are omitted; private data is not accessed.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#176b58"/>
+    </marker>
+    <style>
+      .box { fill: #f1faf6; stroke: #176b58; stroke-width: 2; rx: 12; }
+      .label { fill: #173a32; font: 600 15px system-ui, sans-serif; text-anchor: middle; }
+      .sub { fill: #3e6258; font: 12px system-ui, sans-serif; text-anchor: middle; }
+      .arrow { stroke: #176b58; stroke-width: 2.5; marker-end: url(#arrow); }
+      .note { fill: #344054; font: 13px system-ui, sans-serif; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="12" y="12" width="1016" height="306" rx="18" fill="#fff" stroke="#d7deea"/>
+  <rect class="box" x="30" y="70" width="220" height="100"/>
+  <text class="label" x="140" y="105">User approval</text>
+  <text class="sub" x="140" y="132">Checkbox, then click</text>
+  <line class="arrow" x1="253" y1="120" x2="292" y2="120"/>
+  <rect class="box" x="300" y="70" width="220" height="100"/>
+  <text class="label" x="410" y="105">Sentinel</text>
+  <text class="sub" x="410" y="132">localhost:4173</text>
+  <line class="arrow" x1="523" y1="120" x2="562" y2="120"/>
+  <rect class="box" x="570" y="70" width="220" height="100"/>
+  <text class="label" x="680" y="105">Sentinel Verify</text>
+  <text class="sub" x="680" y="132">127.0.0.1:5174</text>
+  <line class="arrow" x1="793" y1="120" x2="832" y2="120"/>
+  <rect class="box" x="840" y="70" width="175" height="100"/>
+  <text class="label" x="927" y="105">Public JSON</text>
+  <text class="sub" x="927" y="132">Manifest + network</text>
+  <text class="note" x="520" y="220">CORS permits Sentinel's exact origin to read the public response.</text>
+  <text class="note" x="520" y="248">Requests omit credentials and contain no assessment text or API key.</text>
+  <text class="note" x="520" y="276">Private Verify data stays behind Verify's own authorization.</text>
+</svg>

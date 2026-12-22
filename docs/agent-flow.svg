@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="300" viewBox="0 0 1040 300" role="img" aria-labelledby="title description">
+  <title id="title">Configured Sentinel agent flow</title>
+  <desc id="description">The browser runtime routes a request to the Coordinator, which delegates to the Configuration Assessment Specialist. Structured output is requested but not machine-validated, and live delegation has not been verified.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3157a4"/>
+    </marker>
+    <style>
+      .box { fill: #f4f7fc; stroke: #3157a4; stroke-width: 2; rx: 12; }
+      .label { fill: #18243a; font: 600 16px system-ui, sans-serif; text-anchor: middle; }
+      .sub { fill: #46566f; font: 13px system-ui, sans-serif; text-anchor: middle; }
+      .arrow { stroke: #3157a4; stroke-width: 2.5; marker-end: url(#arrow); }
+      .note { fill: #7a4b00; font: 14px system-ui, sans-serif; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="12" y="12" width="1016" height="276" rx="18" fill="#fff" stroke="#d7deea"/>
+  <rect class="box" x="35" y="72" width="210" height="94"/>
+  <text class="label" x="140" y="108">Browser assistant</text>
+  <text class="sub" x="140" y="134">User request</text>
+  <line class="arrow" x1="248" y1="119" x2="292" y2="119"/>
+  <rect class="box" x="300" y="72" width="210" height="94"/>
+  <text class="label" x="405" y="108">Coordinator</text>
+  <text class="sub" x="405" y="134">Routes the request</text>
+  <line class="arrow" x1="513" y1="119" x2="557" y2="119"/>
+  <rect class="box" x="565" y="72" width="220" height="94"/>
+  <text class="label" x="675" y="108">Configuration</text>
+  <text class="label" x="675" y="129">Specialist</text>
+  <text class="sub" x="675" y="151">Reviews supplied text</text>
+  <line class="arrow" x1="788" y1="119" x2="832" y2="119"/>
+  <rect class="box" x="840" y="72" width="165" height="94"/>
+  <text class="label" x="922" y="108">Draft report</text>
+  <text class="sub" x="922" y="134">JSON requested</text>
+  <text class="note" x="520" y="220">Configured in HOCON; live model delegation is unverified.</text>
+  <text class="sub" x="520" y="250">The runtime does not validate the response against the finding schema.</text>
+</svg>
