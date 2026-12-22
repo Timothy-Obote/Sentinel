@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "sentinel-verify",
+      "front_man": "sentinel_verify_coordinator",
+      "aliases": [
+        "sentinel-verify",
+        "sentinel_verify_coordinator"
+      ],
+      "url": "sentinel-verify"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

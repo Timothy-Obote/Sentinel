@@ -1,0 +1,60 @@
+{
+  "brand": "Sentinel Verify (local fixture)",
+  "networks": [
+    {
+      "name": "sentinel-verify",
+      "front_man": "sentinel_verify_coordinator",
+      "hocon": "./sentinel-verify.network.json",
+      "description": "A public-only local fixture for testing cross-origin network metadata loading.",
+      "tags": ["agentified-website", "cors-learning-fixture"],
+      "sample_queries": [
+        "Describe the public purpose of this demonstration network.",
+        "Which agent is the front agent in this network?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The fixture publishes public network files only and does not call partner networks."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sentinel-verify",
+    "front_man": "sentinel_verify_coordinator",
+    "available": false,
+    "reason": "This static fixture does not provide an MCP server."
+  },
+  "theme": {
+    "primary": "#3157a4"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sentinel-verify",
+        "front_man": "sentinel_verify_coordinator",
+        "aliases": ["sentinel-verify", "sentinel_verify_coordinator"],
+        "url": "sentinel-verify"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

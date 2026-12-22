@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "sentinel-verify",
+  "front_man": "sentinel_verify_coordinator",
+  "available": false,
+  "reason": "This static fixture does not provide an MCP server."
+}
