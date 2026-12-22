@@ -31,6 +31,30 @@
         <div data-ns-slot="settings"></div>
       </div>
     </section>
+    <section
+      id="verify-cors-test"
+      class="assistant"
+      aria-labelledby="verify-cors-heading"
+      hidden
+    >
+      <h2 id="verify-cors-heading">Stage 6 local interoperability test</h2>
+      <p>
+        This test reads only Sentinel Verify's public manifest and resolved network
+        from <code>http://127.0.0.1:5174</code>. It sends no assessment text,
+        API key, or cookies. Production sites must use HTTPS and a narrowly
+        configured CORS policy.
+      </p>
+      <label>
+        <input id="verify-cors-consent" type="checkbox" />
+        I approve fetching those public network files for this test.
+      </label>
+      <button id="verify-cors-load" type="button" disabled>
+        Fetch public network files
+      </button>
+      <p id="verify-cors-status" role="status" aria-live="polite">
+        Not contacted. No request is made until you approve and click.
+      </p>
+    </section>
     <script type="module" src="/src/main.tsx"></script>
     <script type="module" src="/site.js"></script>
   </body>
