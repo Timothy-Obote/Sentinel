@@ -1,0 +1,62 @@
+{
+  "brand": "Sentinel Assistant",
+  "networks": [
+    {
+      "name": "sentinel",
+      "front_man": "sentinel_coordinator",
+      "hocon": "./sentinel.network.json",
+      "description": "Review non-sensitive configuration excerpts and identify missing evidence; this is not a full security audit.",
+      "tags": ["agentified-website", "defensive-review"],
+      "sample_queries": [
+        "Review this supplied example setting: audit_logging=false. State what is known, what evidence is missing, and the limitations.",
+        "What evidence would help verify whether this configuration is applied to the live system?",
+        "Review this configuration excerpt and return only observations supported by its contents.",
+        "Can you perform a comprehensive security audit of my live environment?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This network does not call partner networks or external MCP servers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sentinel",
+    "front_man": "sentinel_coordinator",
+    "available": false,
+    "reason": "This static site does not provide a public MCP facade."
+  },
+  "theme": {
+    "primary": "#3157a4"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sentinel",
+        "front_man": "sentinel_coordinator",
+        "aliases": ["sentinel", "sentinel_coordinator"],
+        "url": "sentinel"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "sentinel",
+  "front_man": "sentinel_coordinator",
+  "available": false,
+  "reason": "This static site does not provide a public MCP facade."
+}
