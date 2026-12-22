@@ -19,7 +19,7 @@
     },
     "category": {
       "type": "string",
-      "enum": ["configuration", "identity", "network", "data-protection"]
+      "enum": ["configuration", "identity", "network", "data-protection", "audit-logging"]
     },
     "severity": {
       "type": "string",

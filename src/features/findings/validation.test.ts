@@ -16,6 +16,7 @@ const validFinding = {
   verificationStatus: 'unverified',
 }
 
+
 describe('validateFinding', () => {
   it('accepts a valid finding without optional limitations', () => {
     expect(validateFinding(validFinding)).toEqual({
@@ -65,5 +66,14 @@ describe('validateFinding', () => {
       expect(result.errors[0]).toContain('/evidenceReferences/0')
       expect(result.errors[0]).toContain("must have required property 'description'")
     }
+  })
+
+  it('accepts the audit-logging category', () => {
+    const result = validateFinding({
+      ...validFinding,
+      category: 'audit-logging',
+    })
+
+    expect(result.valid).toBe(true)
   })
 })

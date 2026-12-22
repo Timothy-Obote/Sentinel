@@ -3,8 +3,9 @@ export type FindingCategory =
   | 'identity'
   | 'network'
   | 'data-protection'
+  | 'audit-logging'
 
-export type FindingSeverity = 'info' | 'low' | 'medium' | 'high' | 'critical'
+export type FindingSeverity = 'info' | 'low' | 'medium' | 'high' | 'critical' 
 
 export type VerificationStatus =
   | 'verified'
