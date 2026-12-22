@@ -8,6 +8,30 @@
   </head>
   <body>
     <div id="root"></div>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Sentinel agent assistant</h2>
+      <p>
+        Review non-sensitive configuration excerpts and identify missing evidence.
+        This demo does not perform a full security audit.
+      </p>
+      <p class="assistant-note">
+        Messages and configuration excerpts you choose to enter are sent to the
+        model provider selected in AI model settings. Do not include passwords,
+        tokens, private keys, or other sensitive information.
+      </p>
+      <p id="assistant-status" role="status">
+        Loading the assistant. The dashboard remains available if it cannot load.
+      </p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
     <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/site.js"></script>
   </body>
 </html>
