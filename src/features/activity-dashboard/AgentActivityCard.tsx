@@ -1,25 +1,12 @@
 import ActivityStatusBadge from './ActivityStatusBadge'
-import type { AgentActivity, ActivityStatus } from './types'
+import type { ActivityState } from '../assessment/events'
 
 interface AgentActivityCardProps {
-  activity: AgentActivity
-  onAdvance: (activityId: string) => void
-  onFail: (activityId: string) => void
+  activity: ActivityState
 }
 
-const actionLabels: Record<ActivityStatus, string> = {
-  pending: 'Start task',
-  running: 'Complete task',
-  completed: 'Completed',
-  failed: 'Failed',
-}
-
-function AgentActivityCard({
-  activity,
-  onAdvance,
-  onFail,
-}: AgentActivityCardProps) {
-  const isTerminal = activity.status === 'completed' || activity.status === 'failed'
+function AgentActivityCard({ activity }: AgentActivityCardProps) {
+  const mode = activity.executionMode ?? 'simulation'
 
   return (
     <article className="activity-card">
@@ -27,34 +14,18 @@ function AgentActivityCard({
         <div className="activity-card__heading">
           <h3>{activity.agentName}</h3>
           <ActivityStatusBadge status={activity.status} />
+          <span className={`mode-pill mode-pill--${mode}`}>
+            {mode === 'live' ? 'LIVE' : 'SIMULATION'}
+          </span>
+          {activity.simulated && <span className="sim-badge">fixtures</span>}
         </div>
         <p>{activity.description}</p>
-      </div>
-      <div className="activity-card__actions">
-        <button
-          className="activity-card__action"
-          type="button"
-          disabled={isTerminal}
-          onClick={() => onAdvance(activity.id)}
-          aria-label={`${actionLabels[activity.status]} for ${activity.agentName}`}
-        >
-          {actionLabels[activity.status]}
-        </button>
-
-        {activity.status === 'running' && (
-          <button
-            className="activity-card__action"
-            type="button"
-            onClick={() => onFail(activity.id)}
-          >
-            Mark as failed
-          </button>
-        )}
+        {activity.detail && <p className="activity-card__detail">{activity.detail}</p>}
       </div>
       {activity.status === 'failed' && (
-        <p className="activity-card__error" role="alert">
-          This task failed. Review the activity before continuing.
-        </p>
+        <div className="activity-card__error" role="alert">
+          {activity.detail ?? 'This task failed. Review the activity before continuing.'}
+        </div>
       )}
     </article>
   )
