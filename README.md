@@ -57,6 +57,41 @@ npm run lint
 npm run build
 ```
 
+## Simulation mode (development and end-to-end testing)
+
+Sentinel can run the complete coordinator -> specialist workflow without live model requests.
+
+- **SIMULATION** uses deterministic fixture responses for the Configuration Assessment Specialist. It makes no AI provider requests and consumes no credits. It is the default for development.
+- **LIVE** uses the configured provider and actual AI agents and may consume credits. It never silently falls back to SIMULATION. A failed live run returns a failed live result and is not retried in simulation.
+
+Both modes invoke the same coordinator orchestration path: the coordinator accepts the assessment request, delegates to the Configuration Assessment Specialist, collects the response, validates it against the shared contract, and returns structured findings. The frontend does not generate the final report directly.
+
+The shared assessment contract requires `assessment_id`, `status`, `findings`, `missingEvidence`, `limitations`, and `execution_mode`, and is validated for both successful and failed responses. Simulated responses must also set `simulated: true`; live responses must set `simulated: false`. Invalid specialist or coordinator responses fail the run instead of being fabricated.
+
+The activity dashboard is driven by orchestration events (`pending`, `running`, `completed`, `failed`) for the coordinator, specialist, and Sentinel Verify activities. Simulated and live executions are labeled in the UI, storage, logs, and exports. Storage keeps the last result with its `execution_mode` and `simulated` flags; exports include those flags alongside the result.
+
+### Sentinel Verify simulated exchange
+
+The Sentinel Verify fixture also exposes a deterministic verification workflow:
+
+1. Start the Verify fixture: `npm run dev:verify` (http://127.0.0.1:5174).
+2. In Sentinel, choose SIMULATION and run a successful assessment with at least one finding.
+3. Select **Request Sentinel Verify (simulated)**. Sentinel POSTs the finding to `http://127.0.0.1:5174/api/verify`; Verify runs its own workflow and returns its own simulated response.
+
+You can also call the endpoint directly:
+
+```powershell
+Invoke-WebRequest -Uri 'http://127.0.0.1:5174/api/verify' -Method Post `
+  -ContentType 'application/json' `
+  -Body (Get-Content -Raw 'verify-submission.json')
+```
+
+Verify responses are labeled `execution_mode: "simulation"`, `simulated: true`, `verifier: "sentinel-verify-simulation"`, and include a `simulation_notice` stating that the result is not independent AI verification. Sentinel Verify simulation does not treat a claimed `verified` status as independent verification and does not contact a live system.
+
+### Tests
+
+`npm test` covers successful and failed simulated assessments, invalid specialist responses, mode-contract mismatches, live provider failures (402/429/401/403/network), dashboard event transitions, the Sentinel Verify HTTP exchange, and prevention of accidental live/simulation fallback.
+
 ## Agent Architecture
 
 Sentinel follows a coordinated agent architecture in which each agent has a defined responsibility.
@@ -184,7 +219,7 @@ In the second terminal:
 npm run dev:verify
 ```
 
-Open Sentinel at `http://localhost:4173`. The Verify fixture is at `http://127.0.0.1:5174` and serves public JSON files, not a separate user interface. In Sentinel, check the consent box and click **Fetch public network files** to run the test.
+Open Sentinel at `http://localhost:4173`. The Verify fixture is at `http://127.0.0.1:5174`; it serves public JSON files and also provides the local Verify simulation UI and `/api/verify` endpoint. In Sentinel, check the consent box and click **Fetch public network files** to run the metadata test. The separate simulation exchange is described under [Simulation mode](#simulation-mode-development-and-end-to-end-testing).
 
 ### Local test security and privacy
 
