@@ -46,12 +46,10 @@ function AssessmentPanel({
   lastPersisted,
   onClearPersisted,
 }: AssessmentPanelProps) {
-  const submittableFinding =
-    result?.status === 'succeeded' &&
-    result.execution_mode === 'simulation' &&
-    result.findings.length > 0
-      ? result.findings[0]
-      : null
+  const canRequestVerify =
+    result?.status === 'succeeded' && result.execution_mode === 'simulation'
+
+  const pendingFinding = result?.findings.length ? result.findings[0] : null
 
   return (
     <section className="assessment-panel" aria-labelledby="assessment-heading">
@@ -307,18 +305,23 @@ function AssessmentPanel({
           <span className="sim-badge">Fixture-based</span>
         </div>
 
-        {!submittableFinding ? (
+        {!canRequestVerify ? (
           <p className="muted">
             {result?.status === 'failed'
               ? 'A failed assessment has no finding to submit.'
-              : 'Complete a successful simulation assessment with at least one finding to enable the simulated Verify exchange.'}
+              : 'Complete a successful simulation assessment to enable the simulated Verify exchange.'}
           </p>
         ) : (
           <>
-            <p className="muted">
-              Pending finding: <strong>{submittableFinding.title}</strong> ({submittableFinding.severity}
-              )
-            </p>
+            {pendingFinding ? (
+              <p className="muted">
+                Pending finding: <strong>{pendingFinding.title}</strong> ({pendingFinding.severity})
+              </p>
+            ) : (
+              <p className="muted">
+                No findings were returned for this assessment.
+              </p>
+            )}
             <button
               type="button"
               className="secondary-button"

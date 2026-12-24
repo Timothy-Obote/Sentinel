@@ -95,12 +95,12 @@ function AgentActivityDashboard() {
   }
 
   async function handleVerify() {
-    if (
-      !result ||
-      result.status !== 'succeeded' ||
-      result.execution_mode !== 'simulation' ||
-      result.findings.length === 0
-    ) {
+    if (!result || result.status !== 'succeeded' || result.execution_mode !== 'simulation') {
+      return
+    }
+
+    if (result.findings.length === 0) {
+      setVerifyError('No finding available to submit. Run a simulation assessment that returns at least one finding first.')
       return
     }
 
