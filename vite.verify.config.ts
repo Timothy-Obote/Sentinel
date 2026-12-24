@@ -6,12 +6,18 @@ import {
 } from './fixtures/sentinel-verify/source/verify-simulation'
 import type { SecurityFinding } from './src/features/findings/types'
 
-const SENTINEL_ORIGIN = 'http://localhost:4173'
+const SENTINEL_ORIGINS = ['http://localhost:5173', 'http://localhost:4173']
+
+function resolveAllowedOrigin(requestOrigin: string | undefined): string {
+  return requestOrigin && SENTINEL_ORIGINS.includes(requestOrigin)
+    ? requestOrigin
+    : SENTINEL_ORIGINS[0]
+}
 
 function setVerificationCorsHeaders(response: {
   setHeader: (name: string, value: string) => void
-}): void {
-  response.setHeader('Access-Control-Allow-Origin', SENTINEL_ORIGIN)
+}, origin: string): void {
+  response.setHeader('Access-Control-Allow-Origin', origin)
   response.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
   response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept')
   response.setHeader('Vary', 'Origin')
@@ -36,7 +42,8 @@ function verifySimulationPlugin(): Plugin {
     name: 'sentinel-verify-simulation-api',
     configureServer(server) {
       server.middlewares.use('/api/verify', (req, res) => {
-        setVerificationCorsHeaders(res)
+        const origin = resolveAllowedOrigin(req.headers.origin)
+        setVerificationCorsHeaders(res, origin)
 
         if (req.method === 'OPTIONS') {
           res.statusCode = 204
@@ -85,7 +92,7 @@ export default defineConfig({
     port: 5174,
     strictPort: true,
     cors: {
-      origin: 'http://localhost:4173',
+      origin: SENTINEL_ORIGINS,
     },
   },
   plugins: [verifySimulationPlugin()],
