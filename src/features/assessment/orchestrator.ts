@@ -92,6 +92,12 @@ export async function runSentinelAssessment(
     throw new Error('Assessment request cannot be empty.')
   }
 
+  if (!isSecurityConfigExcerpt(request)) {
+    throw new Error(
+      'Assessment request does not appear to contain a security configuration excerpt.',
+    )
+  }
+
   const now = options.deps?.now ?? (() => new Date())
   const runId = options.deps?.createRunId?.() ?? createAssessmentId('run')
   const events: OrchestrationEvent[] = []
@@ -375,6 +381,14 @@ function createDefaultSimulationSpecialist(): SpecialistRunner {
     }
     return runSimulatedSpecialist(specialistInput)
   }
+}
+
+function isSecurityConfigExcerpt(request: string): boolean {
+  const securityKeywords =
+    /\b(audit|logging|mfa|tls|ssl|admin|firewall|encryption|cors|csp|auth|token|secret|permission|role|policy|header)\b/i
+  const configToken = /"?[\w.-]+"?\s*[=:]\s*\S+/
+  const normalized = request.replace(/_/g, ' ')
+  return securityKeywords.test(normalized) && configToken.test(request)
 }
 
 function modeContractError(response: AssessmentResponse, mode: ExecutionMode): string | null {
