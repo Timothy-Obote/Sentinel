@@ -42,6 +42,11 @@ The network requests structured output in its instructions; the browser runtime 
 
 ![Sentinel Verify public-network test](docs/interoperability-flow.svg)
 
+### Screen shots
+(se1.PNG)
+(sent1.PNG)
+(se3.PNG)
+
 ## Run locally
 
 ```powershell
@@ -308,9 +313,9 @@ Sentinel builds on the wider Open Agentic Web ecosystem.
 
 Useful references:
 
-- Open Agentic Web — Official Repository
-- Agentify Website Skill
-- Network Design Reference
-- Linking Reference
-- Model Context Protocol
-- JSON Schema
+- [Open Agentic Web — Official Repository](https://github.com/cognizant-ai-labs/agentic-web)
+- [Agentify Website Skill](https://github.com/cognizant-ai-labs/agentic-web/blob/main/skills/agentify-website/SKILL.md)
+- [Network Design Reference](https://github.com/cognizant-ai-labs/agentic-web/blob/main/skills/agentify-website/references/network_design.md)
+- [Linking Reference](https://github.com/cognizant-ai-labs/agentic-web/blob/main/skills/agentify-website/references/linking.md)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+- [JSON Schema](https://json-schema.org/)
