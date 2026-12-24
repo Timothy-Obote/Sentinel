@@ -1,0 +1,25 @@
+{
+  "assessment_id": "assessment-test-001",
+  "finding": {
+    "findingId": "finding-001",
+    "category": "configuration",
+    "severity": "high",
+    "title": "Missing Content Security Policy header",
+    "description": "The application does not set a Content-Security-Policy header, increasing risk of cross-site scripting.",
+    "evidenceReferences": [
+      {
+        "referenceId": "http-headers",
+        "description": "Observed response headers from the deployed application."
+      }
+    ],
+    "verificationStatus": "unverified",
+    "limitations": [
+      "Header inspection was limited to the public entry point."
+    ]
+  },
+  "execution_mode": "simulation",
+  "simulated": true,
+  "note": "Generated security content for testing."
+}
+
+
