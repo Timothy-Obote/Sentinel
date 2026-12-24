@@ -43,7 +43,8 @@ The network requests structured output in its instructions; the browser runtime 
 ![Sentinel Verify public-network test](docs/interoperability-flow.svg)
 
 ### Screen shots
-![alt text](se1-1.PNG)
+![alt text](vv2.PNG)
+![alt text](vv1.PNG)
 ![alt text](sent1-1.PNG)
 ![alt text](se3-1.PNG)
 
